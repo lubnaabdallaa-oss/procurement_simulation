@@ -1,0 +1,86 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Procurement</title>
+
+    <!-- ERROR 1: Wrong CSS file name (file does not exist) -->
+    <link rel="stylesheet" href="procurements.css">
+</head>
+
+<!-- ERROR 2: Duplicate closing </head> tag -->
+</head>
+
+<body>
+    <main class="container">
+
+        <!-- ERROR 3: Heading does not match system function -->
+        <h2>Record Sales</h2>
+
+        <!-- ERROR 4: novalidate disables required field validation -->
+        <form id="procurementForm" action="#" method="GET" novalidate>
+
+            <fieldset>
+                <!-- ERROR 5: Misspelled legend -->
+                <legend>Produce Detials</legend>
+
+                <!-- ERROR 6: Label 'for' does not match input id -->
+                <label for="productName">Produce Name</label>
+                <input type="text" id="produceName" name="produceName" placeholder="Produce Name" required>
+
+                <!-- ERROR 7: Produce type should be dropdown, not free text -->
+                <label for="produceType">Produce Type</label>
+                <input type="text" id="produceType" name="produceType" placeholder="Produce Type" required>
+
+                <!-- ERROR 8: Negative values allowed due to missing min -->
+                <label for="tonnage">Tonnage (Kg)</label>
+                <input type="number" id="tonnage" name="tonnage" step="0.01">
+
+                <!-- ERROR 9: Currency mismatch (UGX vs USD internally) -->
+                <label for="cost">Cost (UGX)</label>
+                <input type="number" id="cost" name="cost" placeholder="Cost (USD)" step="0.01" required>
+
+                <!-- ERROR 10: Select field missing required attribute -->
+                <label for="source">Select Source</label>
+                <select id="source" name="source">
+                    <option value="">-- Select Source --</option>
+                    <option value="dealer">Dealer</option>
+                    <option value="company">Company</option>
+                    <option value="farm">Farm</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>Dealer / Branch Details</legend>
+
+                <!-- ERROR 11: Dealer name required even when source = farm -->
+                <label for="dealerName">Dealer Name</label>
+                <input type="text" id="dealerName" name="dealerName" required>
+
+                <!-- ERROR 12: Phone pattern incorrect for UG numbers -->
+                <label for="contact">Dealer Contact</label>
+                <input type="tel" id="contact" name="contact"
+                       placeholder="0770123456"
+                       pattern="[0-9]{9}" required>
+
+                <!-- ERROR 13: Branch should be disabled for dealer/farm -->
+                <label for="branch">Select Branch</label>
+                <select id="branch" name="branch" required>
+                    <option value="">-- Select Branch --</option>
+                    <option value="kampala">Kampala</option>
+                    <option value="maganjo">Maganjo</option>
+                </select>
+            </fieldset>
+
+            <!-- ERROR 14: Button type incorrect -->
+            <button type="button">Save</button>
+
+        </form>
+    </main>
+
+    <!-- ERROR 15: Script file incorrectly referenced -->
+    <script>procurement.js</script>
+
+</body>
+</html>
